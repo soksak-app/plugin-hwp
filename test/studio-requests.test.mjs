@@ -16,7 +16,6 @@ test("the built editor page opens a document without a request outside the plugi
     t.skip("make run-studio builds ui/studio/index.html before this test");
     return;
   }
-  for (const method of ["log", "info", "debug"]) t.mock.method(console, method, () => {});
   const requested = [];
   const dom = new JSDOM(readFileSync(page, "utf8"), { url: address, pretendToBeVisual: true });
   t.after(() => dom.window.close());

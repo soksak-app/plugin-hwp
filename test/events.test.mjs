@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createEmitter, errorText, messageText } from "../ui/events.js";
+import { createViewBridge } from "./fixtures/plugin-api/view.mjs";
+import { openPage } from "./fixtures/plugin-api/page.mjs";
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}`, import.meta.url), "utf8"));
 const manifest = read("plugin.json");
@@ -10,25 +12,31 @@ const LEVELS = ["error", "warn", "info", "debug", "trace"];
 const CLASSES = ["lifecycle", "input", "call", "io", "frame"];
 const TYPES = ["string", "number", "integer", "boolean", "array", "object", "null"];
 
-function fakeRuntime() {
-  const stored = [];
-  const log = Object.fromEntries(LEVELS.map((level) => [level, (event, fields) => stored.push({ level, event, fields: typeof fields === "function" ? fields() : fields })]));
-  return { stored, runtime: { log } };
+// The runtime of an open view of the plugin API fixture, created as the page creates it (ui/view.js): its runtime.log calls are the
+// records of api.logs, each with its level, event and fields. A loss that the bridge reports is a failure of this test.
+async function openRuntime(t) {
+  const view = await openPage();
+  t.after(() => view.close());
+  const bridge = createViewBridge({
+    handler: view.window.webkit.messageHandlers["sok-view"],
+    report: (event) => assert.fail(`the view bridge reported a loss: ${JSON.stringify(event)}`),
+  });
+  return { logs: view.api.logs, runtime: bridge.runtime };
 }
 
-test("the emitter stores an event of the plugin under the name without the plugin prefix", () => {
-  const { stored, runtime } = fakeRuntime();
+test("the emitter stores an event of the plugin under the name without the plugin prefix", async (t) => {
+  const { logs, runtime } = await openRuntime(t);
   const emitEvent = createEmitter(runtime, "hwp");
   emitEvent("warn", "plugin.hwp.read", { path: "a.hwp" });
-  assert.deepEqual(stored, [{ level: "warn", event: "read", fields: { path: "a.hwp" } }]);
+  assert.deepEqual(logs, [{ level: "warn", event: "read", fields: { path: "a.hwp" } }]);
 });
 
-test("the emitter refuses a name of another plugin and a level that does not exist", () => {
-  const { stored, runtime } = fakeRuntime();
+test("the emitter refuses a name of another plugin and a level that does not exist", async (t) => {
+  const { logs, runtime } = await openRuntime(t);
   const emitEvent = createEmitter(runtime, "hwp");
   assert.throws(() => emitEvent("info", "plugin.files.read", {}), /plugin\.hwp\./);
   assert.throws(() => emitEvent("loud", "plugin.hwp.read", {}), /level/);
-  assert.deepEqual(stored, []);
+  assert.deepEqual(logs, []);
 });
 
 test("errorText states a failure as <code>: <text>", () => {

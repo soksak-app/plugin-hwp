@@ -13,7 +13,6 @@ test("the host script stops the caret of the built page while nobody attends the
     t.skip("make run-studio builds ui/studio/index.html before this test");
     return;
   }
-  for (const method of ["log", "info", "debug"]) t.mock.method(console, method, () => {});
   const dom = new JSDOM(readFileSync(page, "utf8"), { url: address, pretendToBeVisual: true });
   t.after(() => dom.window.close());
   const { document } = dom.window;

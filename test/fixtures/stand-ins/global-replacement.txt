@@ -1,0 +1,4 @@
+import test from "node:test";
+test("a console", (t) => {
+  t.mock.method(console, "log", () => {});
+});

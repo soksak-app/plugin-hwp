@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- H64: test/stand-ins.test.mjs는 시험 코드와 기록에서 교체한 module, timer, global method와 stand-in 이름에 실패한다. events 시험은 plugin API fixture의 view bridge에서 runtime을 받고, studio 시험은 console 교체 없이 실행된다.
 - H71: version은 0.0.26이고, H70를 `engines.soksak` `^0.0.41`로 release한다.
 - H70: 플러그인은 plugin API에 대한 의존성을 선언하지 않는다. 시험은 `@soksak/plugin-api`, `@soksak/plugin-api/view`, `@soksak/plugin-api/diagnostic-view-frames`를 resolve hook으로 `test/fixtures/plugin-api/`의 fixture module로 resolve하고, page가 그 인터페이스에서 하는 call을 판단한다. `test/fixtures/host.mjs`는 제거했다. Page는 오류 값이 없는 window의 `error` event를 `undefined` 대신 그 event의 message로 기록한다. `pnpm test`는 시험 130개를 실행해 127개 통과, 3개 건너뜀이다.
 - H69: version은 0.0.25이고, H68을 release한다.
@@ -77,7 +78,7 @@
 
 - H43: Catalog owner가 JSON Schema `integer` type을 허용한다. `make check`가
   `diagnostics.json`을 검증하므로 중복된 diagnostics declaration SDK test를
-  제거한다. Diagnostic 전용 module은 observer API consumer fake를 거쳐
+  제거한다. Diagnostic 전용 module은 observer API consumer 직접 작성 객체를 거쳐
   `build/test/ui`에서 불러온다. Red: 통합 suite가
   `plugin.hwp.view.content_frame.sequence`를 거부하고 SDK/UI boundary 실패
   세 개를 보고했다. Green: 집중 owner test 33/33과 HWP `make check`의
@@ -104,8 +105,8 @@
   막혔으며 source 변경은 고정된 Studio release에 아직 들어가지 않았다.
 
 - H39: View record는 bridge의 bounded `runtime.log` writer로 보내고
-  `runtime.error` route를 사용한다. Consumer fake는 이전 record별 writer
-  요청을 거부한다. Red: 변경 전 HWP open/save test는 fake가 `{level, event,
+  `runtime.error` route를 사용한다. Consumer 직접 작성 객체는 이전 record별 writer
+  요청을 거부한다. Red: 변경 전 HWP open/save test는 직접 작성 객체가 `{level, event,
   fields}`를 거부해 operation record를 잃었다. Green: 대상 HWP consumer test
   2/2, bridge-model conformance 10/10, 현재 API와 일치하는 view-bridge 사본,
   source-SDK `make check`의 계약 사례 9개가 통과한다.
@@ -244,7 +245,7 @@
 - F238-b-10-2: test 명령이 `test/` 전체를 실행하므로 `test/sdk-models/`의 conformance test가 `make test`에서 실행된다(이전 46개, 이제 56개 중 56개 통과). `test/test-script.test.mjs`는 `test/` 아래의 test 파일이 test 명령에 선택되지 않으면 실패한다.
 - F238-b-10-1: core view bridge 계약 사본을 현재 core 사례 집합으로 새로 고쳤다. `view.bridge.runtime-log-without-level-query`가 `view.bridge.runtime-log-level-gate`를 대신하며, view는 level 질의를 부르지 않는다. 이 저장소에서는 conformance test(`test/sdk-models/conformance.test.mjs`)가 사례를 제외 목록에 적는다. view bridge model에 `runtime.log`가 없기 때문이다.
 - H22-1: `test/sdk-models/conformance.test.mjs`가 `view-commands.json`을 bridge model에 재생한다(command 등록과 command 요청의 응답). Red: model의 거부 code를 바꾼 mutation이 등록되지 않은 command의 재생에서 실패했다. Green: 복원한 model은 9개 중 9개 통과한다.
-- H22-1: view 페이지 test는 SDK 없이 실행한다. `scripts/build-test.mjs`는 각 `@soksak/plugin-api` import를 `test/sdk-models/`의 model로 바꾼 `build/test/ui`를 만들고, `test/sdk-models/conformance.test.mjs`는 복사된 view, binder, call 한도 case를 재생한다(core F246, F248부터 F248-4까지). embed 한도 test는 save 전에 mock clock을 켠다. Red: `test/sdk-boundary.test.mjs`가 `test/hwp.test.mjs`의 SDK import에서 실패했다. Green: `make test`가 46개 중 46개 통과한다. `@soksak/plugin-api`는 release `v0.0.18`에 고정했으므로, core release가 case를 담을 때까지 `make check`의 case 복사 검사는 실패한다.
+- H22-1: view 페이지 test는 SDK 없이 실행한다. `scripts/build-test.mjs`는 각 `@soksak/plugin-api` import를 `test/sdk-models/`의 model로 바꾼 `build/test/ui`를 만들고, `test/sdk-models/conformance.test.mjs`는 복사된 view, binder, call 한도 case를 재생한다(core F246, F248부터 F248-4까지). embed 한도 test는 save 전에 교체한 clock을 켠다. Red: `test/sdk-boundary.test.mjs`가 `test/hwp.test.mjs`의 SDK import에서 실패했다. Green: `make test`가 46개 중 46개 통과한다. `@soksak/plugin-api`는 release `v0.0.18`에 고정했으므로, core release가 case를 담을 때까지 `make check`의 case 복사 검사는 실패한다.
 - H22: 표면은 view다. `plugin.json`은 페이지 `ui/index.html`과 문서 영역 `studio`를 담은 view composition을 선언하고, `ui/view.js`는 `@soksak/plugin-api/view`로 표면 module `ui/hwp.js`를 core의 영역 call과 함께 mount한다. 저장된 세션 기록이 restore된 case는 실행한다. 페이지는 구독 전에 `region.state`를 읽고, files sidecar를 `@soksak/sidecar-files`로 이름 붙인다. Red와 Green은 체크리스트에 기록했다.
 - H22: `@soksak/plugin-api`를 core main에 고정했다. 이 core main은 view 영역에 `history`를 노출하고(core F245), view 요청마다 sidecar 이름을 받는다. `make test`는 플러그인 test만 실행하고, `make check`는 고정된 SDK 검사를 실행한다.
 - H5: CI와 release workflow는 그 실행으로 확인했다(workflow는 바꾸지 않았다).

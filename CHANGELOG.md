@@ -2,6 +2,7 @@
 
 [한국어](CHANGELOG.ko.md)
 
+- H64: test/stand-ins.test.mjs fails on a replaced module, timer or global method and on a stand-in name in the test sources and the records; the events test takes its runtime from the view bridge of the plugin API fixture, and the studio tests run without a console replacement.
 - H71: The version is 0.0.26, which releases H70 with `engines.soksak` `^0.0.41`.
 - H70: The plugin declares no dependency on the plugin API. The tests resolve `@soksak/plugin-api`, `@soksak/plugin-api/view` and `@soksak/plugin-api/diagnostic-view-frames` to the fixture modules of `test/fixtures/plugin-api/` through a resolve hook, and they judge the calls that the page makes on that interface; `test/fixtures/host.mjs` is removed. The page writes an `error` event of its window that has no error value with the message of the event instead of `undefined`. `pnpm test` runs 130 tests with 127 passing and 3 skipped.
 - H69: The version is 0.0.25, which releases H68.
@@ -80,7 +81,7 @@
 - H43: Accept JSON Schema's `integer` type in the catalog owner. Remove the
   duplicate diagnostics declaration SDK test because `make check` validates
   `diagnostics.json`; load the diagnostic-only module from `build/test/ui`
-  through a consumer fake for its observer API. Red: the integrated suite
+  through a hand-written consumer object for its observer API. Red: the integrated suite
   rejected `plugin.hwp.view.content_frame.sequence` and reported three SDK/UI
   boundary failures. Green: focused owners pass 33/33, and `make check` passes
   manifest, diagnostics, exposure, engines, events, records and nine copied
@@ -108,9 +109,9 @@
   source change remains outside the pinned Studio release.
 
 - H39: Route view records through the bridge's bounded `runtime.log` writer
-  and use its `runtime.error` route. The consumer fake rejects legacy
+  and use its `runtime.error` route. The hand-written consumer object rejects legacy
   per-record writer requests. Red: the unchanged HWP open/save test lost its
-  operation records when the fake rejected `{level, event, fields}`. Green:
+  operation records when the hand-written consumer object rejected `{level, event, fields}`. Green:
   the targeted HWP consumer tests pass 2/2, bridge-model conformance passes
   10/10, the copied view-bridge case matches the current API, and source-SDK
   `make check` passes all nine copied contract cases.
@@ -272,7 +273,7 @@
 - F238-b-10-2: the test command runs the whole `test/` directory, so the conformance tests of `test/sdk-models/` run in `make test` (56 of 56 tests, 46 before). `test/test-script.test.mjs` fails when a test file under `test/` is not selected by the test command.
 - F238-b-10-1: the core view bridge contract copy is refreshed to the current core case set; `view.bridge.runtime-log-without-level-query` replaces `view.bridge.runtime-log-level-gate`, and the view calls no level query. In this repository the conformance test (`test/sdk-models/conformance.test.mjs`) lists the case as excluded, because the view bridge model has no `runtime.log`.
 - H22-1: `test/sdk-models/conformance.test.mjs` replays `view-commands.json` against the bridge model (command registration and the reply to a command request). Red: a mutated refusal code of the model failed the replay at the unregistered command; Green: the restored model passes 9 of 9.
-- H22-1: The view page tests run without the SDK. `scripts/build-test.mjs` builds `build/test/ui` with each `@soksak/plugin-api` import rewritten to a model in `test/sdk-models/`, and `test/sdk-models/conformance.test.mjs` replays the copied view, binder and call-limit cases (core F246, F248 to F248-4). The embed limit test enables the mocked clock before the save. Red: `test/sdk-boundary.test.mjs` failed on the SDK import in `test/hwp.test.mjs`. Green: `make test` passes 46 of 46. `@soksak/plugin-api` is pinned to the release `v0.0.18`, so `make check` fails its case copy check until a core release carries the cases.
+- H22-1: The view page tests run without the SDK. `scripts/build-test.mjs` builds `build/test/ui` with each `@soksak/plugin-api` import rewritten to a model in `test/sdk-models/`, and `test/sdk-models/conformance.test.mjs` replays the copied view, binder and call-limit cases (core F246, F248 to F248-4). The embed limit test enables the replaced clock before the save. Red: `test/sdk-boundary.test.mjs` failed on the SDK import in `test/hwp.test.mjs`. Green: `make test` passes 46 of 46. `@soksak/plugin-api` is pinned to the release `v0.0.18`, so `make check` fails its case copy check until a core release carries the cases.
 - H22: the surface is a view: `plugin.json` declares the view composition with the page `ui/index.html` and the document region `studio`, and `ui/view.js` mounts the surface module `ui/hwp.js` over `@soksak/plugin-api/view`, with the region calls of core. The case of a restored session history runs: the page reads `region.state` before it subscribes, and names the files sidecar `@soksak/sidecar-files`. Red and Green are recorded in the checklist.
 - H22: `@soksak/plugin-api` is pinned to core main, which exposes `history` on the view region (core F245) and names the sidecar of each view request. `make test` runs the tests of the plugin only, and `make check` runs the pinned SDK validators.
 - H5: the CI and release workflows are verified by their runs (no change of the workflows).
