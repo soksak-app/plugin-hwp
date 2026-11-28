@@ -1,5 +1,6 @@
 # 기능
 
+- [~] H73 — P1: `plugin.json`의 `maker` 필드를 version 0.0.27으로 release한다. registry format 4 build가 목록에 오른 최신 version에서 읽는다. 남은 것: main push와 release run.
 - [o] H72 — P1: package.json의 repository 필드는 registry가 요구하는 https 주소 https://github.com/soksak-app/plugin-hwp로 저장소를 적는다. 입력: 필드가 npm 형식 git+https://github.com/soksak-app/plugin-hwp.git였다. 동작: 필드는 https://github.com/soksak-app/plugin-hwp를 담는다. 검증: make check 통과.
 - [o] F1250-6 — P1, core F1250을 따른다: `plugin.json`은 publisher `maker`를 `soksak`으로 선언한다. core plugin reader가 이를 요구한다. Red: 현재 core의 `validateManifest`가 HEAD의 manifest를 `plugin hwp: maker is required`로 거부했다. Green: 변환된 manifest가 `validateManifest`를 통과한다.
 - [o] H71 — P0: plugin API에 dependency를 선언하지 않는 H70를 `engines.soksak` `^0.0.41`로 release하고 registry에 올린다. main의 release run이 v 게시했고 registry가 올린다(registry G117).
