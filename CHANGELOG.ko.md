@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- F1250-6: `plugin.json`이 `maker`를 `soksak`으로 선언한다. 배포 조직의 publisher다.
 - H64: test/stand-ins.test.mjs는 시험 코드와 기록에서 교체한 module, timer, global method와 stand-in 이름에 실패한다. events 시험은 plugin API fixture의 view bridge에서 runtime을 받고, studio 시험은 console 교체 없이 실행된다.
 - H71: version은 0.0.26이고, H70를 `engines.soksak` `^0.0.41`로 release한다.
 - H70: 플러그인은 plugin API에 대한 의존성을 선언하지 않는다. 시험은 `@soksak/plugin-api`, `@soksak/plugin-api/view`, `@soksak/plugin-api/diagnostic-view-frames`를 resolve hook으로 `test/fixtures/plugin-api/`의 fixture module로 resolve하고, page가 그 인터페이스에서 하는 call을 판단한다. `test/fixtures/host.mjs`는 제거했다. Page는 오류 값이 없는 window의 `error` event를 `undefined` 대신 그 event의 message로 기록한다. `pnpm test`는 시험 130개를 실행해 127개 통과, 3개 건너뜀이다.

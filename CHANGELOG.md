@@ -2,6 +2,7 @@
 
 [한국어](CHANGELOG.ko.md)
 
+- F1250-6: `plugin.json` declares `maker` as `soksak`, the publisher of the release organisation.
 - H64: test/stand-ins.test.mjs fails on a replaced module, timer or global method and on a stand-in name in the test sources and the records; the events test takes its runtime from the view bridge of the plugin API fixture, and the studio tests run without a console replacement.
 - H71: The version is 0.0.26, which releases H70 with `engines.soksak` `^0.0.41`.
 - H70: The plugin declares no dependency on the plugin API. The tests resolve `@soksak/plugin-api`, `@soksak/plugin-api/view` and `@soksak/plugin-api/diagnostic-view-frames` to the fixture modules of `test/fixtures/plugin-api/` through a resolve hook, and they judge the calls that the page makes on that interface; `test/fixtures/host.mjs` is removed. The page writes an `error` event of its window that has no error value with the message of the event instead of `undefined`. `pnpm test` runs 130 tests with 127 passing and 3 skipped.

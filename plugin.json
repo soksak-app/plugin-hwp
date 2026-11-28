@@ -2,6 +2,7 @@
   "id": "hwp",
   "name": "한글 문서",
   "description": "프로젝트의 HWP와 HWPX 문서를 rhwp-studio 편집기로 열어 고치고 같은 형식으로 저장한다.",
+  "maker": "soksak",
   "mark": "hwp",
   "icon": "<path d=\"M3 2.5h6.5L13 6v7.5H3z\"/><path d=\"M9.5 2.5V6H13M5.5 8.5v4M8.5 8.5v4M5.5 10.5h3\"/>",
   "surface": {
