@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- H72: package.json의 repository 필드는 registry가 요구하는 https://github.com/soksak-app/plugin-hwp 형식이다.
 - F1250-6: `plugin.json`이 `maker`를 `soksak`으로 선언한다. 배포 조직의 publisher다.
 - H64: test/stand-ins.test.mjs는 시험 코드와 기록에서 교체한 module, timer, global method와 stand-in 이름에 실패한다. events 시험은 plugin API fixture의 view bridge에서 runtime을 받고, studio 시험은 console 교체 없이 실행된다.
 - H71: version은 0.0.26이고, H70를 `engines.soksak` `^0.0.41`로 release한다.

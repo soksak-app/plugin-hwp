@@ -1,5 +1,6 @@
 # 기능
 
+- [o] H72 — P1: package.json의 repository 필드는 registry가 요구하는 https 주소 https://github.com/soksak-app/plugin-hwp로 저장소를 적는다. 입력: 필드가 npm 형식 git+https://github.com/soksak-app/plugin-hwp.git였다. 동작: 필드는 https://github.com/soksak-app/plugin-hwp를 담는다. 검증: make check 통과.
 - [o] F1250-6 — P1, core F1250을 따른다: `plugin.json`은 publisher `maker`를 `soksak`으로 선언한다. core plugin reader가 이를 요구한다. Red: 현재 core의 `validateManifest`가 HEAD의 manifest를 `plugin hwp: maker is required`로 거부했다. Green: 변환된 manifest가 `validateManifest`를 통과한다.
 - [o] H71 — P0: plugin API에 dependency를 선언하지 않는 H70를 `engines.soksak` `^0.0.41`로 release하고 registry에 올린다. main의 release run이 v 게시했고 registry가 올린다(registry G117).
 - [o] H70-1 — P1, H70의 하위 항목: ui/가 import하는 세 specifier(`@soksak/plugin-api`, `@soksak/plugin-api/view`, `@soksak/plugin-api/diagnostic-view-frames`)의 fixture module과 resolve hook을 그 자체의 시험과 함께 추가한다. 결과: `test/fixtures/plugin-api/`는 `index.mjs`(createExpose), `view.mjs`(createViewBridge), `diagnostic-view-frames.mjs`(observeViewDocumentFrames), `api.mjs`(view 하나의 call, 답, record), `page.mjs`(page의 jsdom window, `openPage`), `hook.mjs`와 `register.mjs`(resolve hook, `module.registerHooks`)를 담는다. Hook은 세 specifier만 map하고, 그 밖의 `@soksak/plugin-api` specifier는 그 이름을 담은 오류로 거부하며, 다른 specifier는 그대로 넘긴다. `test/plugin-api-fixture.test.mjs`는 hook과 fixture의 거부를 시험 6개로 검사한다.

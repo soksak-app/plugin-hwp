@@ -45,6 +45,8 @@
 - F355-4-hwp: `make pack OUT=<folder>` writes the release with `pnpm pack`, and release.yml no longer downloads a core release, because core 0.0.25 installs the `pnpm pack` file of a plugin and has no `sok plugin pack`. The release holds `diagnostics.json` and its module, which only a diagnostic build reads, and `@soksak/plugin-api` is pinned to the core release `v0.0.25`.
 ## Unreleased
 
+- H72: The package.json repository field is https://github.com/soksak-app/plugin-hwp, the form that the registry requires.
+
 - F472-hwp: The names of the commands state what they do, and `sok-check commands` holds them.
 - F468-hwp: The repository runs `soksak-check docs` and `soksak-check events` of the kit with `event-sources.json`.
 - F466-hwp: The repository pins the kit release that reports a citation of a local build log or a temporary log.
