@@ -2,6 +2,7 @@
 
 [한국어](CHANGELOG.ko.md)
 
+- H74: `engines.soksak` is `^0.0.61`, the first core release that reads the member `maker`.
 - H73: The version is 0.0.27, which releases the `maker` field of `plugin.json` for the registry format 4 build, which reads it from the newest listed version.
 - F1250-6: `plugin.json` declares `maker` as `soksak`, the publisher of the release organisation.
 - H64: test/stand-ins.test.mjs fails on a replaced module, timer or global method and on a stand-in name in the test sources and the records; the events test takes its runtime from the view bridge of the plugin API fixture, and the studio tests run without a console replacement.

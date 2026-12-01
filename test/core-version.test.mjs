@@ -13,10 +13,10 @@ test("the core compatibility documents state the engines.soksak that the package
   );
 });
 
-// events.json requires the surface that core 0.0.41 adds to each view record (H65). Core 0.0.40 is the first core release that
-// accepts exposes.element (H49), and 0.0.39 and earlier refuse it, so 0.0.41 also admits exposes.element.
-test("the package requires core 0.0.41, the release whose view records events.json follows (H65)", () => {
-  assert.equal(pkg.engines.soksak, "^0.0.41");
+// Core 0.0.61 is the first core release whose plugin reader knows the member maker of plugin.json; core 0.0.60 and earlier
+// refuse a manifest with a member that their table does not list. The later requirements of earlier releases hold within it.
+test("the package requires core 0.0.61, the first core release that reads the member maker (H74)", () => {
+  assert.equal(pkg.engines.soksak, "^0.0.61");
 });
 
 // A range ^0.0.z admits core 0.0.z and every later 0.0 release (core docs/spec/installation.md#versions-and-ranges), so the
