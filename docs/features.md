@@ -1,7 +1,7 @@
 # Features
 
 - [o] H74 — P0: `engines.soksak` is `^0.0.61`, the first core release whose plugin reader knows the member `maker`. Behavior: the range `^0.0.41` admitted core 0.0.60, which refuses a manifest with a member that its table does not list, so that core refused `maker`. Expected: the range starts at 0.0.61.
-- [~] H73 — P1: Release the `maker` field of `plugin.json` as version 0.0.27, which the registry format 4 build reads from the newest listed version. Remains: the push to main and the release run.
+- [o] H73 — P1: Release the `maker` field of `plugin.json` as version 0.0.27, which the registry format 4 build reads from the newest listed version. Result: the release run published v0.0.27, and the registry lists it.
 - [o] H72 — P1: The package.json repository field names the repository by its https address, https://github.com/soksak-app/plugin-hwp, the form that the registry requires. Input: the field held the npm form git+https://github.com/soksak-app/plugin-hwp.git. Behavior: the field holds https://github.com/soksak-app/plugin-hwp. Verified: make check passes.
 - [o] F1250-6 — P1, follows core F1250: `plugin.json` declares the publisher `maker` as `soksak`, which the core plugin reader requires. Red: the `validateManifest` of the current core refused the manifest of HEAD with `plugin hwp: maker is required`. Green: the converted manifest passes `validateManifest`.
 - [o] H71 — P0: Release H70, whose plugin declares no dependency on the plugin API, with `engines.soksak` `^0.0.41`, and list it in the registry. The release run of main published v0.0.26, and the registry lists it (registry G117).

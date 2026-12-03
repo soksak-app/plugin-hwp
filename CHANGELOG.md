@@ -2,6 +2,7 @@
 
 [한국어](CHANGELOG.ko.md)
 
+- H73: Version 0.0.27 is released.
 - H74: `engines.soksak` is `^0.0.61`, the first core release that reads the member `maker`.
 - H73: The version is 0.0.27, which releases the `maker` field of `plugin.json` for the registry format 4 build, which reads it from the newest listed version.
 - F1250-6: `plugin.json` declares `maker` as `soksak`, the publisher of the release organisation.
