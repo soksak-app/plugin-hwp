@@ -1,5 +1,6 @@
 # 기능
 
+- [o] H75 — P0, core F1886 다음: release는 사람이 release workflow를 실행할 때만 시작하고, main push는 검사만 실행한다. 입력: 원격에 tag가 없는 version을 package.json이 선언한 main push. 변경 전 동작: `release.yml`이 main push마다 시작해서, push가 그 version을 release했다. 기대: `release.yml`은 `workflow_dispatch`에서만 시작하고 검사, gate, 게시는 그대로라서, run은 모든 검사가 통과한 뒤 tag가 없는 version만 release한다. `ci.yml`은 main push와 pull request에서 실행하고, push된 범위 단계는 그 event에서만 실행한다. 사람이 `gh workflow run release.yml -R soksak-app/plugin-hwp --ref main`으로 release를 시작한다. Red: `test/workflows.test.mjs`가 9개 중 1개에서 `release.yml must start only on workflow_dispatch`로 실패했다. Green: 9개 중 9개가 통과한다.
 - [o] H74 — P0: `engines.soksak`은 `^0.0.61`이며, plugin reader가 member `maker`를 아는 첫 core release다. 동작: 범위 `^0.0.41`는 core 0.0.60을 허용했는데, 그 core는 표에 없는 member를 가진 manifest를 거부하므로 `maker`를 거부했다. 기대: 범위는 0.0.61에서 시작한다.
 - [o] H73 — P1: `plugin.json`의 `maker` 필드를 version 0.0.27으로 release한다. registry format 4 build가 목록에 오른 최신 version에서 읽는다. 결과: v0.0.27 release가 게시됐고, registry가 이를 올린다.
 - [o] H72 — P1: package.json의 repository 필드는 registry가 요구하는 https 주소 https://github.com/soksak-app/plugin-hwp로 저장소를 적는다. 입력: 필드가 npm 형식 git+https://github.com/soksak-app/plugin-hwp.git였다. 동작: 필드는 https://github.com/soksak-app/plugin-hwp를 담는다. 검증: make check 통과.

@@ -2,6 +2,7 @@
 
 [한국어](CHANGELOG.ko.md)
 
+- H75: A push to main runs only the checks; a person starts a release with `gh workflow run release.yml -R soksak-app/plugin-hwp --ref main`.
 - H73: Version 0.0.27 is released.
 - H74: `engines.soksak` is `^0.0.61`, the first core release that reads the member `maker`.
 - H73: The version is 0.0.27, which releases the `maker` field of `plugin.json` for the registry format 4 build, which reads it from the newest listed version.
