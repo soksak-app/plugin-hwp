@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- H76: main push와 pull request는 workflow를 시작하지 않는다. 사람이 `gh workflow run ci.yml -R soksak-app/plugin-hwp --ref main`으로 검사를 실행하고, release는 `release.yml`을 통해 그 검사를 실행한다.
 - H75: main push는 검사만 실행한다. 사람이 `gh workflow run release.yml -R soksak-app/plugin-hwp --ref main`으로 release를 시작한다.
 - H73: version 0.0.27가 릴리즈됐다.
 - H74: `engines.soksak`은 member `maker`를 읽는 첫 core release인 `^0.0.61`이다.
